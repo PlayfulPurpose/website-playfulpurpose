@@ -46,6 +46,7 @@ canvas{display:block;width:100%;image-rendering:pixelated;border-radius:8px;back
 @media(pointer:coarse),(max-width:600px){.pad{display:flex}}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
 .how p{margin:0}
+.how p+p{margin-top:8px}
 .how .thanks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .thanks a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:8px;background:var(--coral);color:#2a0d06;font-weight:700;text-decoration:none}
 .thanks a:focus-visible{outline:3px solid #1B3A8C;outline-offset:3px}
@@ -103,7 +104,8 @@ main:not(.land) #msg{margin:18px 4px 8px;font-size:16px;min-height:4.5em}main:no
 <div><h2>Psst, there is a secret</h2><p>One place is on no map. To find it, go where the stones are quiet, carry nothing, and do what a curious ostrich finds hardest: nothing at all.</p></div>
 <div><h2>Play it again</h2><p>Shuffle starts a game with the rope, winch handle and curiosities hidden somewhere new each time.</p></div>
 <div><h2>Take care</h2><p>Rippling shallows can be crossed only at low tide. Murks drift through walls, but they hate your lantern.</p></div>
-<div><h2>Enjoyed it? Tell Julie</h2><p>This game was made by Julie Trell of Playful Purpose. Comments, praise and bug reports are all welcome.</p><p class="thanks"><a href="https://playfulpurpose.com/#contact" target="_blank" rel="noopener noreferrer">Send a comment</a> <a href="https://buymeacoffee.com/julietrell" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p></div>
+<div><h2>Why I made this</h2><p>My favourite Atari game is <em>Adventure</em>, from 1980, and I had been dying to play it again. So I made a new game in its spirit, starring my curious ostrich.</p><p>Its creator, Warren Robinett, hid his name in a secret room, one of the first video game Easter eggs. That is why there is a secret in here too.</p><p>Julie Trell, Playful Purpose</p></div>
+<div><h2>Enjoyed it? Tell Julie</h2><p>Comments, praise and bug reports are all welcome.</p><p class="thanks"><a href="https://playfulpurpose.com/#contact" target="_blank" rel="noopener noreferrer">Send a comment</a> <a href="https://buymeacoffee.com/julietrell" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p></div>
 </section><p class="more"><a href="https://playfulpurpose.com/playing/">More games from Playful Purpose</a></p></main>
 <script>{
 const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),T=16;

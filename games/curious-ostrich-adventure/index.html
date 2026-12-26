@@ -46,6 +46,9 @@ canvas{display:block;width:100%;image-rendering:pixelated;border-radius:8px;back
 @media(pointer:coarse),(max-width:600px){.pad{display:flex}}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
 .how p{margin:0}
+.how .thanks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thanks a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:8px;background:var(--coral);color:#2a0d06;font-weight:700;text-decoration:none}
+.thanks a:focus-visible{outline:3px solid #1B3A8C;outline-offset:3px}
 .how ul{margin:0 0 8px;padding-left:20px}
 #turn,#menu{display:none}
 @media(max-width:600px){main{padding:12px 8px 32px}.cab{padding:8px}#turn{display:block}}
@@ -99,6 +102,7 @@ main:not(.land) #msg{margin:18px 4px 8px;font-size:16px;min-height:4.5em}main:no
 <div><h2>Stay curious</h2><p>Poke your beak into the golden question marks. There is one on every screen, and each hides a real ostrich fact.</p></div>
 <div><h2>Psst, there is a secret</h2><p>One place is on no map. To find it, go where the stones are quiet, carry nothing, and do what a curious ostrich finds hardest: nothing at all.</p></div>
 <div><h2>Take care</h2><p>Rippling shallows can be crossed only at low tide. Murks drift through walls, but they hate your lantern.</p></div>
+<div><h2>Enjoyed it? Tell Julie</h2><p>This game was made by Julie Trell of Playful Purpose. Comments, praise and bug reports are all welcome.</p><p class="thanks"><a href="https://playfulpurpose.com/#contact" target="_blank" rel="noopener noreferrer">Send a comment</a> <a href="https://buymeacoffee.com/julietrell" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p></div>
 </section><p class="more"><a href="https://playfulpurpose.com/playing/">More games from Playful Purpose</a></p></main>
 <script>{
 const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),T=16;
@@ -152,7 +156,7 @@ function act(){
   return}
  if(h==='rope'&&S.room==='1,2'&&near(96,96,44)){S.bridge=true;S.hold=null;S.items.rope.r='used';beep(330,440,550);say('You string a rope bridge across the crack.');return}
  if(h==='handle'&&S.room==='0,2'&&near(120,96,40)){S.gate=true;S.hold=null;S.items.handle.r='used';beep(196,262,330);say('The winch groans and the sluice gate lifts.');return}
- if(h==='lens'&&S.room==='1,0'&&near(160,64,34)){S.won=true;S.hold=null;S.items.lens.r='used';beep(392,494,587,784,988);say('The light sweeps out to sea. Curiosity wins! You did it in '+Math.floor(S.t/3600)+' min '+Math.floor(S.t/60%60)+' s. Press Space to play again.');save();return}
+ if(h==='lens'&&S.room==='1,0'&&near(160,64,34)){S.won=true;S.hold=null;S.items.lens.r='used';beep(392,494,587,784,988);say('The light sweeps out to sea. Curiosity wins! You did it in '+Math.floor(S.t/3600)+' min '+Math.floor(S.t/60%60)+' s. Press Space to play again. Enjoyed it? Tell Julie: '+($('m').classList.contains('land')?'open the Menu.':'see below the game.'));save();return}
  Object.assign(S.items[h],{r:S.room,x:S.x,y:S.y});S.hold=null;beep(330,247);say('You put down the '+NAMES[h]+'.')}
 function step(){
  if(S.won||open)return;

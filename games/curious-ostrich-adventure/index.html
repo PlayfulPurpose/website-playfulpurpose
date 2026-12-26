@@ -46,6 +46,7 @@ canvas{display:block;width:100%;image-rendering:pixelated;border-radius:8px;back
 @media(pointer:coarse),(max-width:600px){.pad{display:flex}}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
 .how p{margin:0}
+.how ul{margin:0 0 8px;padding-left:20px}
 #turn,#menu{display:none}
 @media(max-width:600px){main{padding:12px 8px 32px}.cab{padding:8px}#turn{display:block}}
 /* Landscape phones: the field fills the screen and see-through controls float over it. Sizes come from layout(). */
@@ -94,6 +95,7 @@ main:not(.land) #msg{margin:18px 4px 8px;font-size:16px;min-height:4.5em}main:no
 <section class="how">
 <div><h2>Your job</h2><p>The lighthouse north of the harbour has gone dark, and one ostrich wants to know why. Find the lost lens and carry it back to the lamp.</p></div>
 <div><h2>Controls</h2><p>Move with the on-screen arrows, arrow keys or WASD. Tap Take / use, or press Space, to take, drop or use a thing. You have room for only one. Your progress is saved in this browser.</p></div>
+<div><h2>What each thing is for</h2><ul><li><b>Lantern:</b> keeps Murks away, even on the ground.</li><li><b>Coil of rope:</b> bridges the big crack in the Market ruins.</li><li><b>Winch handle:</b> opens the barred gate in Echo cave.</li><li><b>Lighthouse lens:</b> goes in the lighthouse lamp to win.</li></ul><p>Carry a thing to its spot, then tap Take / use or press Space.</p></div>
 <div><h2>Stay curious</h2><p>Poke your beak into the golden question marks. There is one on every screen, and each hides a real ostrich fact.</p></div>
 <div><h2>Take care</h2><p>Rippling shallows can be crossed only at low tide. Murks drift through walls, but they hate your lantern.</p></div>
 </section><p class="more"><a href="https://playfulpurpose.com/playing/">More games from Playful Purpose</a></p></main>
@@ -114,6 +116,10 @@ const ROOMS={
 '2,2':{n:'Coral reef',f:'#f0b69a',w:'#c04f55',m:[V,O,'#.XXXX........XXXX.#','#.X..~........~..X.#','#.X..X..XXXX..X..X.#','#.XXXX..X..X..XXXX.#','#.......X..X.......#','#..XXX..X~~X..XXX..#','#..XXX........XXX..#',O,O,E]},
 'secret':{n:'A garden nobody mapped',f:'#4d9a6a',w:'#e27fa0',m:[E,O,O,O,O,O,O,O,O,O,O,V]}};
 const NAMES={lantern:'lantern',rope:'coil of rope',handle:'winch handle',lens:'lighthouse lens'};
+const HINT={lantern:'It keeps Murks away, even when you put it down.',rope:'It can bridge the big crack in the Market ruins, just below the harbour.',handle:'It opens the barred gate in Echo cave, left of the Market ruins.',lens:'Carry it to the lighthouse door, just above the harbour.'};
+// Where each thing is used: room, x, y, how close, and what to say when you get there with it.
+const SPOT={rope:['1,2',96,96,44,'This is the crack. Press Space to use the rope.'],handle:['0,2',120,96,40,'This is the gate. Press Space to use the winch handle.'],lens:['1,0',160,64,34,'This is the lamp. Press Space to put the lens in.']};
+let told='';
 const CURIO={'1,1':[160,40,'an ostrich eye is about 5 cm across, bigger than its brain.'],'0,0':[264,152,'ostriches do not bury their heads in sand. They lower them to turn the eggs in their nests.'],'1,0':[40,40,'ostriches are the fastest runners on two legs, at about 70 km an hour.'],'2,0':[40,168,'ostriches swallow small stones to help grind up their food.'],'0,1':[296,168,'an ostrich has only two toes on each foot.'],'2,1':[264,168,'ostriches cannot fly, but their wings help them balance and turn as they run.'],'0,2':[280,168,'male ostriches can make a deep boom that sounds a bit like a lion.'],'1,2':[280,168,'several ostrich hens often lay their eggs in one shared nest.'],'2,2':[280,168,'ostriches lay the largest eggs of any living bird, at about 1.4 kg each.']};
 const fresh=()=>({room:'1,1',x:160,y:112,face:1,hold:null,t:0,still:0,bridge:false,gate:false,won:false,secret:false,seen:['1,1'],found:[],
  items:{lantern:{r:'1,1',x:200,y:104},rope:{r:'0,1',x:224,y:96},handle:{r:'2,2',x:160,y:88},lens:{r:'0,2',x:56,y:96}},
@@ -138,10 +144,10 @@ function act(){
  if(S.won){S=fresh();say(S.msg);save();return}
  const h=S.hold;
  if(!h){let b=null,bd=20;for(const k in S.items){const i=S.items[k],d=Math.hypot(i.x-S.x,i.y-S.y);if(i.r===S.room&&d<bd){b=k;bd=d}}
-  if(b){S.hold=b;S.items[b].r='held';beep(440,660);say('You take the '+NAMES[b]+'.')}
-  else if(S.room==='1,2'&&!S.bridge&&S.x<128)say('A deep crack splits the ground. Rope would span it.');
-  else if(S.room==='0,2'&&!S.gate&&near(120,96,40))say('A sluice gate. Its winch has no handle.');
-  else if(S.room==='1,0'&&near(160,64,30))say('The lamp has an empty cradle where a lens should sit.');
+  if(b){S.hold=b;S.items[b].r='held';beep(440,660);say('You take the '+NAMES[b]+'. '+HINT[b]);told=''}
+  else if(S.room==='1,2'&&!S.bridge&&S.x<128)say('A deep crack splits the ground. A coil of rope would span it. Look in the Kelp maze, left of the harbour.');
+  else if(S.room==='0,2'&&!S.gate&&near(120,96,40))say('A sluice gate. Its winch has no handle. Look in the Coral reef, at the bottom right of the map.');
+  else if(S.room==='1,0'&&near(160,64,30))say('The lamp has an empty cradle where a lens should sit. It is behind the gate in Echo cave.');
   return}
  if(h==='rope'&&S.room==='1,2'&&near(96,96,44)){S.bridge=true;S.hold=null;S.items.rope.r='used';beep(330,440,550);say('You string a rope bridge across the crack.');return}
  if(h==='handle'&&S.room==='0,2'&&near(120,96,40)){S.gate=true;S.hold=null;S.items.handle.r='used';beep(196,262,330);say('The winch groans and the sluice gate lifts.');return}
@@ -155,6 +161,7 @@ function step(){
  else if(S.room==='2,0'&&!S.hold&&near(160,96,14)){S.still++;if(S.still%60===0)beep(260+S.still);
   if(S.still>300){S.secret=true;enter('secret',160,120);beep(523,659,784,1047);say('The stones hum, and somewhere else opens around you.');return}}
  else S.still=0;
+ const sp=SPOT[S.hold],at=sp&&S.room===sp[0]&&near(sp[1],sp[2],sp[3])?S.hold:'';if(at!==told){told=at;if(at)say(sp[4])}
  const q=CURIO[S.room];if(q&&!S.found.includes(S.room)&&near(q[0],q[1],14)){S.found.push(S.room);beep(659,880);say('Curious! '+q[2][0].toUpperCase()+q[2].slice(1)+(S.found.length===9?' That is all nine. Nothing gets past your beak!':''))}
  if(S.room==='secret'){if(S.y>190)enter('2,0',160,130)}
  else{let[a,b]=S.room.split(',').map(Number);
